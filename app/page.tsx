@@ -1,5 +1,6 @@
 const quantities = ["1", "2", "3"];
 
+import Link from "next/link";
 import CartButton from "./components/CartButton";
 import FloatingTags from "./components/FloatingTags";
 
@@ -7,12 +8,12 @@ export default function Home() {
   return (
     <main className="page-shell">
       <nav className="nav" aria-label="Primary">
-        <a className="logo" href="#" aria-label="SolarBuy home">
+        <Link className="logo" href="/hero" aria-label="SolarBuy home">
           <span className="logo-text">
             <span className="logo-solar">Solar</span>
             <span className="logo-buy">Buy</span>
           </span>
-        </a>
+        </Link>
 
         <div className="quick-tabs" aria-label="Featured sections">
           <a className="tab active" href="#products">Products</a>
