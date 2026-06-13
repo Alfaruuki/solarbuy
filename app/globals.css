@@ -1,0 +1,854 @@
+:root {
+  --white: #ffffff;
+  --ink: #170022;
+  --purple-900: #6100a8;
+  --purple-700: #7d05c7;
+  --purple-500: #a947e8;
+  --violet-soft: #c493ea;
+  --pink: #f516af;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--purple-900);
+  color: var(--white);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  border: 0;
+  font: inherit;
+}
+
+.page-shell {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 22px clamp(24px, 4vw, 76px) 26px;
+  background:
+    radial-gradient(circle at 53% 48%, rgba(205, 125, 242, 0.92) 0 20%, rgba(150, 55, 214, 0.84) 34%, rgba(111, 0, 184, 0.95) 61%, #6900ab 100%),
+    linear-gradient(135deg, #7900bd, #59009c);
+}
+
+.page-shell::before {
+  position: absolute;
+  inset: 24% 20% 18%;
+  content: "";
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.11) 0 1px, transparent 1px 7px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.36), transparent 58%);
+  filter: blur(1px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.nav,
+.footer {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.logo {
+  position: relative;
+  display: inline-flex;
+  width: 126px;
+  flex-direction: column;
+  justify-self: start;
+  line-height: 0.85;
+}
+
+.logo-img {
+  display: block;
+  width: 160px;
+  height: auto;
+  object-fit: contain;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Text logo styles */
+.logo-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0; /* no space between Solar and Buy */
+}
+.logo-solar {
+  font-family: Georgia, "Times New Roman", serif;
+  /* responsive size */
+  font-size: clamp(20px, 3.6vw, 34px);
+  font-weight: 900;
+  color: #89b2e0; /* lighter, less-deep blue */
+  line-height: 1;
+}
+.logo-buy {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(20px, 3.6vw, 34px);
+  font-weight: 900;
+  color: #c81a1a; /* strong red */
+  line-height: 1;
+}
+
+@media (max-width: 720px) {
+  .logo-text { gap: 4px; }
+  .logo-solar,
+  .logo-buy { font-size: clamp(18px, 6.5vw, 24px); }
+}
+
+.logo-script {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 48px;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.logo::after {
+  display: none; /* remove decorative underline beneath the logo text */
+}
+
+.logo-mark {
+  position: absolute;
+  right: -8px;
+  top: 8px;
+  width: 44px;
+  color: var(--white);
+  font-size: 6px;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  transform: rotate(74deg);
+}
+
+.quick-tabs {
+  display: flex;
+  gap: 20px;
+}
+
+.tab,
+.pill-button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0 28px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.99);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tab:not(.active) {
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 26px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: transparent;
+  position: relative;
+}
+
+.icon-link:focus,
+.icon-link:hover {
+  background: rgba(255,255,255,0.12);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+}
+
+.nav-cart {
+  width: 26px;
+  height: 26px;
+  display: block;
+  color: var(--white);
+}
+
+.icon-link { color: var(--white); }
+
+.cart-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  background: var(--pink);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+.pill-button {
+  min-height: 40px;
+  gap: 12px;
+}
+
+.pill-button span {
+  font-size: 32px;
+  line-height: 0;
+  transform: translateY(-1px);
+}
+
+.hero {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(230px, 340px) minmax(420px, 1fr) minmax(220px, 285px);
+  align-items: center;
+  gap: clamp(16px, 3vw, 54px);
+  min-height: 640px;
+}
+
+.copy-block {
+  position: relative;
+  z-index: 5;
+  align-self: center;
+  padding-top: 42px;
+}
+
+.copy-block h1 {
+  margin: 0 0 18px;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: clamp(42px, 4.1vw, 64px);
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 0.98;
+}
+
+.copy-block p {
+  max-width: 310px;
+  margin: 0;
+  font-size: clamp(15px, 1.15vw, 17px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  min-height: 520px;
+  place-items: center;
+}
+
+.glow {
+  position: absolute;
+  width: min(790px, 75vw);
+  aspect-ratio: 2.45;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.18) 42%, transparent 70%);
+  filter: blur(13px);
+}
+
+/* Floating category tags around the hero */
+.floating-tag {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.96);
+  color: var(--ink);
+  padding: 8px 12px;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(4,8,24,0.22);
+  font-weight: 800;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.floating-tag .ft-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.04), rgba(0,0,0,0.02));
+  font-size: 18px;
+}
+
+/* Positioning to match the example layout */
+.tag-left-top { left: 6%; top: 18%; }
+.tag-left-mid { left: 3%; top: 42%; }
+.tag-left-bottom { left: 10%; top: 70%; }
+.tag-right-top { right: 6%; top: 14%; }
+.tag-right-mid { right: 8%; top: 44%; }
+.tag-right-bottom { right: 6%; top: 72%; }
+.tag-bottom-center { left: 50%; transform: translateX(-50%); bottom: 8%; }
+
+@media (max-width: 1100px) {
+  .tag-left-top { left: 4%; top: 16%; }
+  .tag-left-mid { left: 6%; top: 46%; }
+  .tag-left-bottom { left: 8%; top: 68%; }
+  .tag-right-top { right: 4%; top: 12%; }
+  .tag-right-mid { right: 6%; top: 46%; }
+  .tag-right-bottom { right: 4%; top: 70%; }
+  .tag-bottom-center { bottom: 6%; }
+}
+
+@media (max-width: 720px) {
+  .floating-tag { font-size: 13px; padding: 6px 10px; }
+  .floating-tag .ft-icon { width: 26px; height: 26px; font-size: 16px; }
+  .tag-left-top, .tag-left-mid, .tag-left-bottom, .tag-right-top, .tag-right-mid, .tag-right-bottom { display: none; }
+  .tag-bottom-center { left: 50%; transform: translateX(-50%); bottom: 6%; display: inline-flex; }
+}
+
+.paint {
+  position: absolute;
+  width: 330px;
+  height: 210px;
+  background:
+    radial-gradient(circle at 18% 45%, rgba(251, 18, 185, 0.78), transparent 5%),
+    radial-gradient(circle at 42% 48%, rgba(255, 255, 255, 0.55), transparent 3%),
+    radial-gradient(circle at 58% 54%, rgba(126, 24, 157, 0.72), transparent 4%),
+    radial-gradient(circle at 78% 35%, rgba(232, 40, 168, 0.64), transparent 3%);
+  filter: blur(0.5px);
+  opacity: 0.8;
+}
+
+.paint-left {
+  margin-left: -350px;
+  transform: rotate(8deg);
+}
+
+.paint-right {
+  margin-left: 330px;
+  transform: rotate(-9deg);
+}
+
+.pure-word {
+  position: absolute;
+  color: var(--white);
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: clamp(150px, 26vw, 360px);
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 0.75;
+  text-shadow: 0 0 36px rgba(255, 255, 255, 0.2);
+}
+
+.bottle {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  width: clamp(120px, 12vw, 164px);
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(10px);
+  filter: drop-shadow(0 28px 18px rgba(57, 0, 86, 0.38));
+}
+
+.cap {
+  width: 92px;
+  height: 36px;
+  border-radius: 10px 10px 4px 4px;
+  background:
+    repeating-linear-gradient(90deg, rgba(198, 198, 198, 0.82) 0 2px, rgba(247, 247, 247, 0.98) 2px 5px),
+    #f4f4f4;
+  box-shadow: inset 0 -8px 0 rgba(206, 206, 206, 0.88);
+}
+
+.neck {
+  width: 76px;
+  height: 28px;
+  margin-top: -2px;
+  background: linear-gradient(90deg, #c9058e, #ff48bb 50%, #bd0087);
+}
+
+.bottle-body {
+  display: flex;
+  width: 128px;
+  height: 354px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 44px 44px 26px 26px;
+  background:
+    linear-gradient(90deg, rgba(146, 0, 100, 0.36), transparent 20%, transparent 76%, rgba(88, 0, 70, 0.4)),
+    linear-gradient(180deg, #f91db1 0%, #f64abf 48%, #e811a5 100%);
+  box-shadow:
+    inset 18px 0 24px rgba(255, 255, 255, 0.22),
+    inset -15px 0 18px rgba(97, 0, 102, 0.22);
+}
+
+.label {
+  display: flex;
+  width: 86px;
+  height: 236px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 15px 9px;
+  color: #ffffff;
+  background: linear-gradient(180deg, #a51ef1, #c014e7 52%, #8e0dd3);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.leaf {
+  align-self: center;
+  width: 18px;
+  height: 34px;
+  margin-bottom: -2px;
+  border-radius: 100% 0 100% 0;
+  background: #a8ff5c;
+  transform: rotate(35deg);
+}
+
+.brand {
+  align-self: center;
+  margin-top: -2px;
+  color: #e8f4d0;
+  font-size: 37px;
+  font-weight: 900;
+  line-height: 0.78;
+}
+
+.organic {
+  align-self: center;
+  margin: 2px 0 7px;
+  font-size: 7px;
+  font-weight: 900;
+}
+
+.label strong {
+  display: block;
+  width: 100%;
+  margin: 0 0 8px;
+  color: #c4ff56;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.flavor {
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.08;
+}
+
+.label small {
+  margin-top: 14px;
+  font-size: 7px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.berry {
+  position: absolute;
+  z-index: 4;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.8), transparent 13%),
+    radial-gradient(circle at 58% 58%, #15203b, #405579 45%, #0a1024 100%);
+  box-shadow: inset -10px -8px 12px rgba(0, 0, 0, 0.36), 0 18px 12px rgba(49, 0, 78, 0.25);
+}
+
+.berry-one {
+  width: 72px;
+  height: 72px;
+  margin-top: 330px;
+  margin-left: -160px;
+}
+
+.berry-two {
+  width: 58px;
+  height: 58px;
+  margin-top: 320px;
+  margin-left: 150px;
+}
+
+.berry-three {
+  width: 38px;
+  height: 38px;
+  margin-top: 374px;
+  margin-left: 210px;
+}
+
+.size-panel {
+  justify-self: end;
+  transform: translateY(35px);
+}
+
+/* Price block for sidebar (stacked Naira prices) */
+.price-block {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+
+.price-current {
+  font-size: clamp(28px, 4.2vw, 56px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.6px;
+  display: block;
+  margin-bottom: 4px;
+  color: var(--white);
+}
+
+.price-original {
+  font-size: clamp(24px, 3.2vw, 48px);
+  text-decoration: line-through;
+  opacity: 0.45;
+  margin-top: 2px;
+}
+
+/* Stack prices vertically inside size-panel: current above original */
+.size-panel .price-block {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  margin-bottom: 14px;
+  transform: translateY(-6px);
+}
+
+/* price/quantity/size-panel changes reverted */
+
+
+.size-panel h2 {
+  margin: 0 0 18px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.size-options {
+  display: flex;
+  gap: 12px;
+}
+
+/* Center the quantity heading and options inside the size panel */
+.size-panel #quantity-heading,
+.size-panel h2 {
+  text-align: center;
+  width: 100%;
+  margin: 6px 0 12px;
+}
+
+.size-panel .size-options {
+  justify-content: center;
+}
+
+/* Center the quantity heading and options inside the size panel */
+.size-panel h2 {
+  margin: 0 0 18px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.size {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+/* Center quantity text inside circular buttons */
+.size {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 6px;
+  line-height: 1;
+  white-space: nowrap;
+  word-break: keep-all;
+}
+
+.size:hover {
+  transform: translateY(-3px);
+}
+
+.size.active {
+  color: var(--ink);
+  background: var(--white);
+}
+
+.footer {
+  min-height: 60px;
+}
+
+.socials {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: 36px;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.choose-size {
+  display: flex;
+  min-width: min(390px, 42vw);
+  align-items: center;
+  gap: 22px;
+  justify-self: center;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: 16px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.choose-size span {
+  height: 1px;
+  flex: 1;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.import {
+  justify-self: end;
+}
+
+@media (max-width: 1100px) {
+  .page-shell {
+    padding-inline: 28px;
+  }
+
+  .nav {
+    grid-template-columns: auto 1fr;
+    gap: 18px;
+  }
+
+  .quick-tabs {
+    display: none;
+  }
+
+  .nav-links {
+    gap: 18px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    min-height: 0;
+    padding: 58px 0 34px;
+  }
+
+  .copy-block {
+    max-width: 560px;
+    padding-top: 0;
+  }
+
+  .copy-block p {
+    max-width: 520px;
+  }
+
+  .stage {
+    min-height: 430px;
+  }
+
+  .size-panel {
+    justify-self: start;
+    transform: none;
+  }
+
+  /* keep quantity heading centered on narrower screens */
+  .size-panel h2 {
+    text-align: center;
+  }
+
+  .footer {
+    grid-template-columns: 1fr auto;
+    gap: 22px;
+  }
+
+  .choose-size {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .page-shell {
+    min-height: 100svh;
+    padding: 18px 18px 24px;
+  }
+
+  .nav {
+    grid-template-columns: 1fr auto;
+  }
+
+  .logo {
+    width: 106px;
+  }
+
+  .logo-script {
+    font-size: 40px;
+  }
+
+  .logo-mark {
+    right: -9px;
+    top: 7px;
+  }
+
+  .nav-links a:not(.pill-button) {
+    display: none;
+  }
+
+  .tab,
+  .pill-button {
+    min-height: 38px;
+    padding: 0 18px;
+    font-size: 14px;
+  }
+
+  .hero {
+    padding-top: 34px;
+  }
+
+  .copy-block {
+    text-align: left;
+  }
+
+  .stage {
+    min-height: 350px;
+  }
+
+  .pure-word {
+    font-size: clamp(112px, 31vw, 180px);
+  }
+
+  .bottle {
+    width: 116px;
+    transform: translateY(0);
+  }
+
+  .bottle-body {
+    width: 104px;
+    height: 286px;
+    border-radius: 34px 34px 22px 22px;
+  }
+
+  .cap {
+    width: 76px;
+    height: 30px;
+  }
+
+  .neck {
+    width: 62px;
+    height: 22px;
+  }
+
+  .label {
+    width: 72px;
+    height: 192px;
+    padding: 10px 7px;
+  }
+
+  .brand {
+    font-size: 30px;
+  }
+
+  .label strong {
+    font-size: 11px;
+  }
+
+  .flavor {
+    font-size: 12px;
+  }
+
+  .berry-one {
+    width: 52px;
+    height: 52px;
+    margin-top: 260px;
+    margin-left: -125px;
+  }
+
+  .berry-two {
+    width: 42px;
+    height: 42px;
+    margin-top: 255px;
+    margin-left: 120px;
+  }
+
+  .berry-three {
+    display: none;
+  }
+
+  .size-options {
+    gap: 8px;
+  }
+
+  .price-block {
+    justify-content: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  /* Keep price sizing scoped to the size-panel on small screens and a bit larger */
+  .size-panel .price-current { font-size: clamp(28px, 4.5vw, 48px); }
+  .size-panel .price-naira { font-size: 15px; padding: 8px 12px; }
+
+  .size {
+    width: 62px;
+    height: 62px;
+    font-size: 13px;
+  }
+
+  .footer {
+    grid-template-columns: 1fr;
+  }
+
+  .socials {
+    justify-content: center;
+    justify-self: center;
+  }
+
+  .import {
+    justify-self: center;
+  }
+}
