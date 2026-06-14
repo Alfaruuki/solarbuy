@@ -316,6 +316,10 @@ button {
   .logo-text { gap: 4px; }
   .logo-solar,
   .logo-buy { font-size: clamp(14px, 4.5vw, 20px); }
+  .quick-tabs {
+    max-width: 100%;
+  }
+
   .quick-tabs .tab {
     padding: 0 12px;
     min-height: 30px;
