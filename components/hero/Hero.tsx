@@ -5,7 +5,7 @@ import { Badge } from "../ui/badge";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-solar-navy text-white">
+    <section className="relative overflow-hidden bg-solar-navy text-white min-h-screen">
       <div className="absolute inset-0">
         <Image
           src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2200&q=85"
@@ -18,7 +18,7 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-r from-solar-navy via-solar-navy/84 to-solar-navy/18" />
       </div>
 
-      <div className="container-page relative grid min-h-[calc(100vh-4rem)] items-center py-20 lg:grid-cols-[1.05fr_0.95fr]">
+      <div className="relative grid min-h-[calc(100vh-4rem)] items-center py-20 px-24 sm:px-36 lg:px-54 lg:grid-cols-[1.05fr_0.95fr]">
         <div className="max-w-3xl">
           <Badge variant="soft" className="border-white/20 bg-white/10 text-white">
             Solar energy, built for ownership
@@ -33,7 +33,7 @@ export function Hero() {
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/shop" className="pill-button">
+            <Link href="/hero" className="pill-button">
               Shop systems
               <svg className="h-4 w-4 inline-block ml-2" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
                 <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -55,7 +55,7 @@ export function Hero() {
               </svg>
             </div>
 
-            <div className="mt-5 text-5xl font-semibold">$184</div>
+            <div className="mt-5 text-5xl font-semibold"># 350K</div>
 
             <p className="mt-3 text-sm leading-6 text-white/68">Based on a 7.2 kW system with battery-ready inverter and local utility offset.</p>
 
