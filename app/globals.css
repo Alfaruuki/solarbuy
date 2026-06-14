@@ -315,7 +315,7 @@ button {
 
   .logo-text { gap: 4px; }
   .logo-solar,
-  .logo-buy { font-size: clamp(18px, 6.5vw, 24px); }
+  .logo-buy { font-size: clamp(14px, 4.5vw, 20px); }
 }
 
 .logo-script {
