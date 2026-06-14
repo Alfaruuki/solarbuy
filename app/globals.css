@@ -1681,9 +1681,6 @@ button {
     gap: 18px;
   }
 
-  .quick-tabs {
-    display: none;
-  }
 
   .nav-links {
     gap: 18px;
