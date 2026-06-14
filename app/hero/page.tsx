@@ -13,8 +13,14 @@ export default function HeroPage() {
   const [search, setSearch] = useState("");
 
   const filteredTags = TAGS.filter(tag =>
-    tag.label.toLowerCase().includes(search.toLowerCase())
+    search === "" ||
+    tag.items.some(item =>
+      item.name.toLowerCase().includes(search.toLowerCase())
+    )
   );
+
+  const isFirstCategory = activeTag ? TAGS[0].id === activeTag.id : false;
+  const isLastCategory = activeTag ? TAGS[TAGS.length - 1].id === activeTag.id : false;
 
   const selectTag = (tag: Tag) => {
     setActiveTag(tag);
@@ -23,12 +29,33 @@ export default function HeroPage() {
 
   const next = () => {
     if (!activeTag) return;
-    if (index < activeTag.items.length - 1) setIndex(i => i + 1);
+    if (index < activeTag.items.length - 1) {
+      setIndex(i => i + 1);
+      return;
+    }
+    // jump to next category
+    const currentTagIndex = TAGS.findIndex(t => t.id === activeTag.id);
+    if (currentTagIndex < TAGS.length - 1) {
+      setActiveTag(TAGS[currentTagIndex + 1]);
+      setIndex(0);
+    }
+    // if last category & last item: do nothing (show Close)
   };
 
   const prev = () => {
     if (!activeTag) return;
-    if (index > 0) setIndex(i => i - 1);
+    if (index > 0) {
+      setIndex(i => i - 1);
+      return;
+    }
+    // jump to previous category's last item
+    const currentTagIndex = TAGS.findIndex(t => t.id === activeTag.id);
+    if (currentTagIndex > 0) {
+      const prevTag = TAGS[currentTagIndex - 1];
+      setActiveTag(prevTag);
+      setIndex(prevTag.items.length - 1);
+    }
+    // if first category & first item: Prev stays disabled
   };
 
   return (
@@ -78,21 +105,23 @@ export default function HeroPage() {
       </nav>
 
       <div className="nav-sub">
-        <div className="quick-tabs" aria-label="Product categories">
-          {filteredTags.map(tag => (
-            <button key={tag.id} className="tab" type="button" onClick={() => selectTag(tag)}>
-              {tag.label}
-            </button>
-          ))}
-        </div>
-        <div className="nav-sub-links">
-          <a className="tab" href="#Blog">Blog</a>
-          <a className="tab" href="#About">About</a>
+        <div className="nav-sub-inner">
+          <div className="quick-tabs" aria-label="Product categories">
+            {filteredTags.map(tag => (
+              <button key={tag.id} className="tab" type="button" onClick={() => selectTag(tag)}>
+                {tag.label}
+              </button>
+            ))}
+          </div>
+          <div className="nav-sub-links">
+            <a className="tab" href="#Blog">Blog</a>
+            <a className="tab" href="#About">About</a>
+          </div>
         </div>
       </div>
 
       <section className="hero" id="products" aria-label="SolarBuy product showcase">
-        {/* Left: category viewer */}
+        {/* Left: description */}
         <div className="category-panel">
           {!activeTag && (
             <div className="category-panel-empty">
@@ -119,34 +148,60 @@ export default function HeroPage() {
                 <button className="overlay-close" onClick={() => setActiveTag(null)} aria-label="Close viewer">Done</button>
               </header>
               <div className="overlay-body">
-                <div className="overlay-image">{activeTag.items[index]}</div>
+                <p className="overlay-product-name">{activeTag.items[index].name}</p>
+                <p className="overlay-product-desc">{activeTag.items[index].description}</p>
+                <ul className="overlay-product-specs">
+                  {activeTag.items[index].specs.map((spec, i) => (
+                    <li key={i}>{spec}</li>
+                  ))}
+                </ul>
               </div>
               <footer className="overlay-footer">
-                <button onClick={prev} disabled={index === 0} className="overlay-nav">Prev</button>
-                {index < activeTag.items.length - 1 ? (
-                  <button onClick={next} className="overlay-nav primary">Next</button>
-                ) : (
+                <button onClick={prev} disabled={isFirstCategory && index === 0} className="overlay-nav">Prev</button>
+                {isLastCategory && index >= activeTag.items.length - 1 ? (
                   <button onClick={() => setActiveTag(null)} className="overlay-nav primary">Close</button>
+                ) : (
+                  <button onClick={next} className="overlay-nav primary">Next</button>
                 )}
               </footer>
             </div>
           )}
         </div>
 
-        <div className="stage" aria-hidden="true">
-          <img src="/panel.png" alt="Solar panel product" className="stage-image" />
+        {/* Middle: product image */}
+        <div className="stage">
+          {activeTag ? (
+            <img
+              src={activeTag.items[index].image}
+              alt={activeTag.items[index].name}
+              className="stage-image"
+            />
+          ) : (
+            <img src="/panel.png" alt="Solar panel product" className="stage-image" />
+          )}
         </div>
 
         <aside className="size-panel" aria-labelledby="size-heading">
-          <div className="price-block" aria-hidden="false">
-            <div className="price-current">₦149,000</div>
-            <div className="price-original">₦199,000</div>
-          </div>
+          {activeTag ? (
+            <div className="price-block" aria-hidden="false">
+              <div className="price-current">{activeTag.items[index].price}</div>
+              <div className="overlay-product-installments" style={{ justifyContent: "flex-end" }}>
+                <span className="installment-badge">{activeTag.items[index].installment6} × 6mo</span>
+                <span className="installment-badge">{activeTag.items[index].installment12} × 12mo</span>
+                <span className="installment-badge">{activeTag.items[index].installment24} × 24mo</span>
+              </div>
+            </div>
+          ) : (
+            <div className="price-block" aria-hidden="false">
+              <div className="price-current">₦149,000</div>
+              <div className="price-original">₦199,000</div>
+            </div>
+          )}
 
           <h2 id="quantity-heading">Quantity</h2>
           <div className="size-options" role="list" aria-label="Choose your quantity">
-            {quantities.map((q, index) => (
-              <button className={index === 0 ? "size active" : "size"} key={q} type="button">
+            {quantities.map((q, idx) => (
+              <button className={idx === 0 ? "size active" : "size"} key={q} type="button">
                 {q}
               </button>
             ))}

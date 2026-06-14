@@ -84,11 +84,20 @@ button {
   margin: 12px 0 4px;
 }
 
+.nav-sub-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
 .nav-sub-links {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-shrink: 0;
+  margin-left: 60px;
 }
 
 .nav-right {
@@ -244,8 +253,6 @@ button {
   border-radius: 999px;
   max-width: 550px;
   flex-shrink: 0;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 .quick-tabs::-webkit-scrollbar {
@@ -543,21 +550,92 @@ button {
 }
 
 .overlay-body {
-  min-height: 120px;
+  min-height: 0;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 8px;
 }
 
-.overlay-image {
-  font-size: 22px;
+.overlay-product-price {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: #a8ff5c;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.overlay-product-installments {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.installment-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  font-size: clamp(23px, 4.2vw, 36px);
   font-weight: 800;
   color: var(--white);
-  text-align: center;
-  padding: 32px 16px;
-  background: rgba(255,255,255,0.12);
-  border-radius: 16px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.overlay-product-name {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.3;
+  text-align: left;
+}
+
+.overlay-product-desc {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.55;
+  text-align: left;
+  padding-top: 2px;
+}
+
+.overlay-product-specs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   width: 100%;
+}
+
+.overlay-product-specs li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.5;
+}
+
+.overlay-product-specs li::before {
+  content: "•";
+  position: absolute;
+  left: 4px;
+  color: rgba(255, 255, 255, 0.4);
 }
 
 .overlay-footer {
