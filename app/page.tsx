@@ -22,6 +22,7 @@ export default function HeroPage() {
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isRegisterOpen, setIsRegisterOpen] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const filteredTags = TAGS.filter(tag =>
     search === "" ||
@@ -110,30 +111,77 @@ export default function HeroPage() {
         </div>
 
         <div className="nav-right">
-          <div style={{ position: "relative" }}>
-            <button className="icon-link" onClick={() => setIsContactOpen(true)} aria-label="Contact">
+          {/* Desktop icons */}
+          <div className="nav-right-desktop">
+            <div style={{ position: "relative" }}>
+              <button className="icon-link" onClick={() => setIsContactOpen(true)} aria-label="Contact">
+                <svg className="nav-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </button>
+              <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
+            </div>
+            <div onClick={() => setIsCartOpen(true)} style={{ cursor: "pointer" }}>
+              <CartButton count={cartCount} />
+            </div>
+            <button className="icon-link" onClick={() => setIsLoginOpen(true)} aria-label="Account">
               <svg className="nav-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                <polyline points="22,6 12,13 2,6" />
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
               </svg>
             </button>
-            <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
+            <button className="pill-button" type="button" onClick={() => setIsCartOpen(true)}>
+              Place order
+              <span aria-hidden="true">›</span>
+            </button>
           </div>
-          <div onClick={() => setIsCartOpen(true)} style={{ cursor: "pointer" }}>
-            <CartButton count={cartCount} />
-          </div>
-          <button className="icon-link" onClick={() => setIsLoginOpen(true)} aria-label="Account">
-            <svg className="nav-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-              <circle cx="12" cy="7" r="4" />
-            </svg>
-          </button>
-          <button className="pill-button" type="button" onClick={() => setIsCartOpen(true)}>
-            Place order
-            <span aria-hidden="true">›</span>
+
+          {/* Hamburger (mobile) */}
+          <button
+            className={`hamburger-btn ${isMobileMenuOpen ? "hamburger--open" : ""}`}
+            onClick={() => setIsMobileMenuOpen(o => !o)}
+            aria-label="Menu"
+          >
+            <span className="hamburger-line" />
+            <span className="hamburger-line" />
+            <span className="hamburger-line" />
           </button>
         </div>
       </nav>
+
+      {/* Mobile menu panel */}
+      <div className={`mobile-menu ${isMobileMenuOpen ? "mobile-menu--open" : ""}`}>
+        <button className="mobile-menu-item" onClick={() => { setIsContactOpen(true); setIsMobileMenuOpen(false); }}>
+          <svg className="mobile-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+          <span>Message</span>
+        </button>
+        <button className="mobile-menu-item" onClick={() => { setIsCartOpen(true); setIsMobileMenuOpen(false); }}>
+          <div style={{ position: "relative", display: "inline-flex" }}>
+            <svg className="mobile-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 6h2l1.6 9.6A2 2 0 007.6 18h8.8a2 2 0 001.98-1.6L21 8H6" />
+              <circle cx="10" cy="20" r="1.5" />
+              <circle cx="18" cy="20" r="1.5" />
+            </svg>
+            {cartCount > 0 && <span className="mobile-menu-badge">{cartCount}</span>}
+          </div>
+          <span>Cart</span>
+        </button>
+        <button className="mobile-menu-item" onClick={() => { setIsLoginOpen(true); setIsMobileMenuOpen(false); }}>
+          <svg className="mobile-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span>Account</span>
+        </button>
+        <button className="mobile-menu-item pill-button" type="button" onClick={() => { setIsCartOpen(true); setIsMobileMenuOpen(false); }}>
+          Place order
+          <span aria-hidden="true">›</span>
+        </button>
+      </div>
 
       <div className="nav-sub">
         <div className="nav-sub-inner">
