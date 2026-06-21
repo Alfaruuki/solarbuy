@@ -789,6 +789,16 @@ button {
     display: none;
   }
 
+  /* --- Mobile: move product image up --- */
+  .stage {
+    min-height: 200px !important;
+    padding: 0;
+  }
+
+  .stage-image {
+    width: 220px;
+  }
+
   /* --- Mobile: center price, installments, qty, add-to-cart --- */
   .size-panel {
     width: 100%;
