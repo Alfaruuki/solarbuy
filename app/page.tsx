@@ -400,7 +400,7 @@ export default function HeroPage() {
         </div>
 
         {/* Middle: product image */}
-        <div className="stage">
+        <div className="stage" style={{ minHeight: activeTag ? "520px" : "0" }}>
           {activeTag ? (
             <img
               src={activeTag.items[index].image}
@@ -420,23 +420,7 @@ export default function HeroPage() {
                 <span className="installment-badge">{activeTag.items[index].installment24} × 24mo</span>
               </div>
             </div>
-          ) : (
-            <div className="savings-card">
-              <div className="savings-header">
-                <span className="savings-label">Estimated monthly savings</span>
-                <svg className="savings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" fill="currentColor" />
-                </svg>
-              </div>
-              <div className="savings-amount">₦350,000</div>
-              <p className="savings-note">Based on a 7.2 kW system with battery-ready inverter and local utility offset.</p>
-              <div className="savings-stats">
-                {['7.2 kW', '25 yrs', '0 down'].map((item) => (
-                  <div key={item} className="savings-stat">{item}</div>
-                ))}
-              </div>
-            </div>
-          )}
+          ) : null}
 
           {activeTag && (
             <>
