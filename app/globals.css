@@ -430,7 +430,13 @@ button {
     font-size: 16px;
   }
 
-  /* ---- Mobile Drawer Menu ---- */
+  /* ---- Mobile Drawer: hidden on desktop --- */
+.mobile-drawer-overlay,
+.mobile-drawer {
+  display: none;
+}
+
+/* ---- Mobile Drawer Menu ---- */
   .mobile-drawer-overlay {
     position: fixed;
     inset: 0;
