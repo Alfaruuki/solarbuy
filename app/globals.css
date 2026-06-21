@@ -791,9 +791,8 @@ button {
 
   /* --- Mobile: move product image up --- */
   .stage {
-    min-height: 200px;
+    min-height: 220px;
     padding: 0;
-    margin-top: -20px;
   }
 
   .stage-image {
