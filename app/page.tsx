@@ -23,6 +23,9 @@ export default function HeroPage() {
   const [isRegisterOpen, setIsRegisterOpen] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [openSection, setOpenSection] = useState<string | null>(null);
 
   const filteredTags = TAGS.filter(tag =>
     search === "" ||
@@ -39,6 +42,7 @@ export default function HeroPage() {
   const selectTag = (tag: Tag) => {
     setActiveTag(tag);
     setIndex(0);
+    setIsMobileMenuOpen(false);
   };
 
   const next = () => {
@@ -85,9 +89,39 @@ export default function HeroPage() {
     });
   };
 
+  const toggleSection = (section: string) => {
+    setOpenSection(prev => prev === section ? null : section);
+  };
+
+  // Resource categories for the Resources accordion
+  const resourceLinks = [
+    { label: "Solar Guides", icon: "📘" },
+    { label: "Blog", icon: "📝" },
+    { label: "FAQs", icon: "❓" },
+  ];
+
+  // Company links
+  const companyLinks = [
+    { label: "About Us", icon: "🏢" },
+    { label: "Reviews", icon: "⭐" },
+    { label: "Contact", icon: "📞" },
+  ];
+
   return (
     <main className="page-shell">
+      <header className="page-header">
       <nav className="nav-top" aria-label="Primary">
+        {/* Hamburger (always first on mobile via CSS order) */}
+        <button
+          className={`hamburger-btn ${isMobileMenuOpen ? "hamburger--open" : ""}`}
+          onClick={() => setIsMobileMenuOpen(o => !o)}
+          aria-label="Menu"
+        >
+          <span className="hamburger-line" />
+          <span className="hamburger-line" />
+          <span className="hamburger-line" />
+        </button>
+
         <Link className="logo" href="/" aria-label="SolarBuy home">
           <span className="logo-text">
             <span className="logo-solar">Solar</span>
@@ -137,50 +171,169 @@ export default function HeroPage() {
             </button>
           </div>
 
-          {/* Hamburger (mobile) */}
-          <button
-            className={`hamburger-btn ${isMobileMenuOpen ? "hamburger--open" : ""}`}
-            onClick={() => setIsMobileMenuOpen(o => !o)}
-            aria-label="Menu"
-          >
-            <span className="hamburger-line" />
-            <span className="hamburger-line" />
-            <span className="hamburger-line" />
-          </button>
+          {/* Mobile icons */}
+          <div className="nav-mobile-icons">
+            <button className="icon-link" onClick={() => setIsMobileSearchOpen(o => !o)} aria-label="Toggle search">
+              <svg className="nav-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </button>
+            <div onClick={() => setIsCartOpen(true)} style={{ cursor: "pointer" }}>
+              <CartButton count={cartCount} />
+            </div>
+            <button className="icon-link" onClick={() => setIsLoginOpen(true)} aria-label="Account">
+              <svg className="nav-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </button>
+          </div>
         </div>
       </nav>
 
-      {/* Mobile menu panel */}
-      <div className={`mobile-menu ${isMobileMenuOpen ? "mobile-menu--open" : ""}`}>
-        <button className="mobile-menu-item" onClick={() => { setIsContactOpen(true); setIsMobileMenuOpen(false); }}>
-          <svg className="mobile-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-            <polyline points="22,6 12,13 2,6" />
+      {/* Mobile search bar (hidden until search icon is tapped) */}
+      <div className={`mobile-search-bar ${isMobileSearchOpen ? "mobile-search-bar--open" : ""}`}>
+        <div className="nav-search">
+          <svg className="nav-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
-          <span>Message</span>
-        </button>
-        <button className="mobile-menu-item" onClick={() => { setIsCartOpen(true); setIsMobileMenuOpen(false); }}>
-          <div style={{ position: "relative", display: "inline-flex" }}>
-            <svg className="mobile-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M3 6h2l1.6 9.6A2 2 0 007.6 18h8.8a2 2 0 001.98-1.6L21 8H6" />
-              <circle cx="10" cy="20" r="1.5" />
-              <circle cx="18" cy="20" r="1.5" />
-            </svg>
-            {cartCount > 0 && <span className="mobile-menu-badge">{cartCount}</span>}
+          <input
+            type="text"
+            className="nav-search-input"
+            placeholder="Search products..."
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+            aria-label="Search products"
+            autoFocus
+          />
+        </div>
+      </div>
+
+      {/* Mobile menu drawer - full screen overlay */}
+      {isMobileMenuOpen && (
+        <div className="mobile-drawer-overlay" onClick={() => setIsMobileMenuOpen(false)} />
+      )}
+      <div className={`mobile-drawer ${isMobileMenuOpen ? "mobile-drawer--open" : ""}`}>
+        {/* Drawer header */}
+        <div className="mobile-drawer-header">
+          <div className="mobile-drawer-header-left">
+            <button className="mobile-drawer-close" onClick={() => setIsMobileMenuOpen(false)} aria-label="Close menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+            <span className="mobile-drawer-logo">SolarBuy</span>
           </div>
-          <span>Cart</span>
-        </button>
-        <button className="mobile-menu-item" onClick={() => { setIsLoginOpen(true); setIsMobileMenuOpen(false); }}>
-          <svg className="mobile-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-            <circle cx="12" cy="7" r="4" />
-          </svg>
-          <span>Account</span>
-        </button>
-        <button className="mobile-menu-item pill-button" type="button" onClick={() => { setIsCartOpen(true); setIsMobileMenuOpen(false); }}>
-          Place order
-          <span aria-hidden="true">›</span>
-        </button>
+          <div className="mobile-drawer-search">
+            <svg className="mobile-drawer-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="text"
+              placeholder="Search products..."
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+              aria-label="Search products"
+              className="mobile-drawer-search-input"
+            />
+          </div>
+        </div>
+
+        {/* Drawer body */}
+        <div className="mobile-drawer-body">
+          {/* Shop Systems Accordion */}
+          <div className="mob-accordion">
+            <button className="mob-accordion-trigger" onClick={() => toggleSection("shop")}>
+              <span className="mob-accordion-icon">📦</span>
+              <span>Shop Systems</span>
+              <span className={`mob-accordion-arrow ${openSection === "shop" ? "rotated" : ""}`}>▶</span>
+            </button>
+            <div className={`mob-accordion-content ${openSection === "shop" ? "open" : ""}`}>
+              {TAGS.map(tag => (
+                <button
+                  key={tag.id}
+                  className="mob-accordion-item"
+                  onClick={() => selectTag(tag)}
+                >
+                  <span className="mob-accordion-item-icon">{tag.icon}</span>
+                  <span>{tag.label}</span>
+                  <span className="mob-accordion-item-arrow">›</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Resources Accordion */}
+          <div className="mob-accordion">
+            <button className="mob-accordion-trigger" onClick={() => toggleSection("resources")}>
+              <span className="mob-accordion-icon">📚</span>
+              <span>Resources</span>
+              <span className={`mob-accordion-arrow ${openSection === "resources" ? "rotated" : ""}`}>▶</span>
+            </button>
+            <div className={`mob-accordion-content ${openSection === "resources" ? "open" : ""}`}>
+              {resourceLinks.map(item => (
+                <a key={item.label} className="mob-accordion-item" href={`#${item.label.toLowerCase().replace(/\s+/g, "-")}`}>
+                  <span className="mob-accordion-item-icon">{item.icon}</span>
+                  <span>{item.label}</span>
+                  <span className="mob-accordion-item-arrow">›</span>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Company Accordion */}
+          <div className="mob-accordion">
+            <button className="mob-accordion-trigger" onClick={() => toggleSection("company")}>
+              <span className="mob-accordion-icon">🏢</span>
+              <span>Company</span>
+              <span className={`mob-accordion-arrow ${openSection === "company" ? "rotated" : ""}`}>▶</span>
+            </button>
+            <div className={`mob-accordion-content ${openSection === "company" ? "open" : ""}`}>
+              {companyLinks.map(item => (
+                <a key={item.label} className="mob-accordion-item" href={`#${item.label.toLowerCase().replace(/\s+/g, "-")}`}>
+                  <span className="mob-accordion-item-icon">{item.icon}</span>
+                  <span>{item.label}</span>
+                  <span className="mob-accordion-item-arrow">›</span>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Divider */}
+          <div className="mob-drawer-divider" />
+
+          {/* Direct action links */}
+          <div className="mob-drawer-actions">
+            <button className="mob-action-btn" onClick={() => { setIsMobileMenuOpen(false); }}>
+              <span className="mob-action-icon">🔥</span>
+              <span>Pay in Installments</span>
+            </button>
+            <button className="mob-action-btn" onClick={() => { setIsContactOpen(true); setIsMobileMenuOpen(false); }}>
+              <span className="mob-action-icon">📞</span>
+              <span>Talk to an Advisor</span>
+              <span className="mob-action-call">Call</span>
+            </button>
+            <button className="mob-action-btn" onClick={() => { setIsMobileMenuOpen(false); }}>
+              <span className="mob-action-icon">📍</span>
+              <span>Find Installer Near Me</span>
+            </button>
+          </div>
+
+          {/* Dark mode toggle */}
+          <div className="mob-drawer-footer">
+            <button className="mob-action-btn" onClick={() => setIsDarkMode(o => !o)}>
+              <span className="mob-action-icon">🌙</span>
+              <span>Dark mode</span>
+              <span className={`mob-toggle ${isDarkMode ? "active" : ""}`}>
+                <span className="mob-toggle-knob" />
+              </span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <div className="nav-sub">
@@ -198,6 +351,7 @@ export default function HeroPage() {
           </div>
         </div>
       </div>
+      </header>
 
       <section className="hero" id="products" aria-label="SolarBuy product showcase">
         {/* Left: description */}
