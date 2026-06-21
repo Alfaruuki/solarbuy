@@ -407,7 +407,7 @@ export default function HeroPage() {
         </div>
 
         {/* Middle: product image with carousel arrows */}
-        <div className="stage" style={{ minHeight: activeTag ? "520px" : "0" }}>
+        <div className="stage">
           {activeTag ? (
             <>
               <img

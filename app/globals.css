@@ -785,13 +785,13 @@ button {
   }
 
   /* Hide desktop Prev/Next on mobile */
-  .overlay-footer-desktop {
-    display: none;
+  .overlay-footer {
+    display: none !important;
   }
 
   /* --- Mobile: move product image up --- */
   .stage {
-    min-height: 200px !important;
+    min-height: 200px;
     padding: 0;
   }
 
