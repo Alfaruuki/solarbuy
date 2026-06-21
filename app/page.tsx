@@ -348,8 +348,24 @@ export default function HeroPage() {
       </header>
 
       <section className="hero" id="products" aria-label="SolarBuy product showcase">
-        {/* Left: description (product viewer when active) */}
+        {/* Left: description (empty state or product viewer) */}
         <div className="category-panel">
+          {!activeTag && (
+            <div className="category-panel-empty">
+              <div className="hero-badge">Solar energy, built for ownership</div>
+              <h1 className="category-heading">Buy solar like a premium product.</h1>
+              <p className="category-subtitle">Discover panels, batteries, inverters, and complete kits with clear pricing, expert guidance, and flexible installment options.</p>
+              <ul className="category-features hero-features">
+                <li>Buy Solar Products</li>
+                <li>Pay in Installments</li>
+                <li>Nationwide Delivery</li>
+              </ul>
+              <div className="category-ctas">
+                <button className="pill-button" type="button" onClick={() => selectTag(TAGS[0])}>Shop systems</button>
+                <button className="tab" type="button" onClick={() => setIsContactOpen(true)}>Talk to an advisor</button>
+              </div>
+            </div>
+          )}
           {activeTag && (
             <div className="category-viewer">
               <header className="overlay-header">
@@ -380,24 +396,9 @@ export default function HeroPage() {
           )}
         </div>
 
-        {/* Middle: hero content (when empty) / product image (when active) */}
+        {/* Middle: product image with carousel arrows */}
         <div className="stage">
-          {!activeTag ? (
-            <div className="stage-empty">
-              <div className="hero-badge">Solar energy, built for ownership</div>
-              <h1 className="category-heading">Buy solar like a premium product.</h1>
-              <p className="category-subtitle">Discover panels, batteries, inverters, and complete kits with clear pricing, expert guidance, and flexible installment options.</p>
-              <ul className="category-features hero-features">
-                <li>Buy Solar Products</li>
-                <li>Pay in Installments</li>
-                <li>Nationwide Delivery</li>
-              </ul>
-              <div className="category-ctas">
-                <button className="pill-button" type="button" onClick={() => selectTag(TAGS[0])}>Shop systems</button>
-                <button className="tab" type="button" onClick={() => setIsContactOpen(true)}>Talk to an advisor</button>
-              </div>
-            </div>
-          ) : (
+          {activeTag && (
             <>
               <img
                 src={activeTag.items[index].image}

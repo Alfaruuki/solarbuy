@@ -984,38 +984,6 @@ button {
   min-height: 340px;
 }
 
-.stage-empty {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  align-items: flex-start;
-  text-align: left;
-  justify-self: start;
-  max-width: 460px;
-}
-
-.stage-empty .hero-badge {
-  align-self: flex-start;
-}
-
-.stage-empty .category-ctas {
-  justify-content: flex-start;
-}
-
-.stage-empty .category-heading {
-  text-align: left;
-}
-
-.stage-empty .category-subtitle {
-  max-width: 400px;
-  text-align: left;
-}
-
-.stage-empty .category-features {
-  align-items: flex-start;
-}
-
 .category-panel-empty::after {
   content: "";
   position: absolute;
