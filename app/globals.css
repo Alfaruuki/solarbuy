@@ -984,6 +984,13 @@ button {
   min-height: 340px;
 }
 
+.category-panel-empty {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
 .category-panel-empty::after {
   content: "";
   position: absolute;
@@ -1045,21 +1052,21 @@ button {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
 }
 
 .category-ctas {
   display: flex;
-  gap: 12px;
-  margin-top: 6px;
+  gap: 14px;
+  margin-top: 10px;
 }
 
 .category-features li {
   position: relative;
-  padding-left: 22px;
+  padding-left: 26px;
   font-size: clamp(15px, 1.15vw, 18px);
   font-weight: 700;
-  line-height: 1.6;
+  line-height: 1.7;
   color: var(--white);
   opacity: 0.9;
 }

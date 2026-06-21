@@ -129,7 +129,7 @@ export default function HeroPage() {
           <span className="hamburger-line" />
         </button>
 
-        <Link className="logo" href="/" aria-label="SolarBuy home">
+        <Link className="logo" href="/" aria-label="SolarBuy home" onClick={() => { setActiveTag(null); setSearch(""); setShowSpecs(false); }}>
           <span className="logo-text">
             <span className="logo-solar">Solar</span>
             <span className="logo-buy">Buy</span>
