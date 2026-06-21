@@ -2277,6 +2277,15 @@ button {
 
   .hero {
     padding-top: 34px;
+    min-height: 0;
+  }
+
+  .category-panel {
+    min-height: 0;
+  }
+
+  footer.footer {
+    padding: 0 0 10px;
   }
 
   .copy-block {
