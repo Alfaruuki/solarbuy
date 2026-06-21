@@ -989,6 +989,37 @@ button {
   display: flex;
   flex-direction: column;
   gap: 22px;
+  align-items: center;
+  text-align: center;
+}
+
+.category-panel-empty .hero-badge {
+  align-self: center;
+}
+
+.category-panel-empty .category-ctas {
+  justify-content: center;
+}
+
+.category-panel-empty .category-heading {
+  text-align: center;
+}
+
+.category-panel-empty .category-subtitle {
+  max-width: 420px;
+  text-align: center;
+}
+
+.category-panel-empty .category-features {
+  align-items: center;
+}
+
+.category-panel-empty .category-features li {
+  padding-left: 0;
+}
+
+.category-panel-empty .category-features li::before {
+  display: none;
 }
 
 .category-panel-empty::after {
