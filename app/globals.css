@@ -927,6 +927,20 @@ button {
 }
 
 .category-panel-empty {
+  position: relative;
+
+.category-panel-empty::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url(/panel.png);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center right;
+  opacity: 0.25;
+  z-index: -1;
+  pointer-events: none;
+}
   display: flex;
   flex-direction: column;
   gap: 22px;

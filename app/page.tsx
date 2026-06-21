@@ -357,7 +357,7 @@ export default function HeroPage() {
         {/* Left: description */}
         <div className="category-panel">
           {!activeTag && (
-            <div className="category-panel-empty" style={{ backgroundImage: 'url(/panel.png)', backgroundSize: 'contain', backgroundRepeat: 'no-repeat', backgroundPosition: 'center right' }}>
+            <div className="category-panel-empty" style={{ position: 'relative' }}>
               <div className="hero-badge">Solar energy, built for ownership</div>
               <h1 className="category-heading">Buy solar like a premium product.</h1>
               <p className="category-subtitle">Discover panels, batteries, inverters, and complete kits with clear pricing, expert guidance, and flexible installment options.</p>
