@@ -357,7 +357,7 @@ export default function HeroPage() {
         {/* Left: description */}
         <div className="category-panel">
           {!activeTag && (
-            <div className="category-panel-empty" style={{ position: 'relative' }}>
+            <div className="category-panel-empty">
               <div className="hero-badge">Solar energy, built for ownership</div>
               <h1 className="category-heading">Buy solar like a premium product.</h1>
               <p className="category-subtitle">Discover panels, batteries, inverters, and complete kits with clear pricing, expert guidance, and flexible installment options.</p>
@@ -367,7 +367,7 @@ export default function HeroPage() {
                 <li>Nationwide Delivery</li>
               </ul>
               <div className="category-ctas">
-                <a className="pill-button" href="#shop">Shop systems</a>
+                <button className="pill-button" type="button" onClick={() => selectTag(TAGS[0])}>Shop systems</button>
                 <a className="tab" href="#learn">Talk to an advisor</a>
               </div>
             </div>
