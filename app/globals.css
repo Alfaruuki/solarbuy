@@ -728,6 +728,79 @@ button {
   .mob-toggle.active .mob-toggle-knob {
     transform: translateX(20px);
   }
+
+  /* --- Mobile product viewer: read more / hide specs --- */
+  .mob-read-more {
+    display: inline;
+    color: #a8ff5c;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .mob-specs-hidden {
+    display: none !important;
+  }
+
+  /* --- Mobile carousel arrows over image --- */
+  .mob-carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: background 180ms ease, transform 180ms ease;
+  }
+
+  .mob-carousel-arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .mob-carousel-arrow:hover:not(:disabled) {
+    background: var(--white);
+    transform: translateY(-50%) scale(1.08);
+  }
+
+  .mob-carousel-arrow svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .mob-carousel-left {
+    left: 8px;
+  }
+
+  .mob-carousel-right {
+    right: 8px;
+  }
+
+  /* Hide desktop Prev/Next on mobile */
+  .overlay-footer-desktop {
+    display: none;
+  }
+
+  /* --- Mobile: center price, installments, qty, add-to-cart --- */
+  .size-panel .price-block {
+    align-items: center;
+  }
+
+  .size-panel .overlay-product-installments {
+    align-items: center;
+  }
+
+  .add-to-cart-btn {
+    margin: 0 auto;
+  }
 }
 
 .logo-script {

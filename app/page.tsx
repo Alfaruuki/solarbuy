@@ -26,6 +26,7 @@ export default function HeroPage() {
   const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [openSection, setOpenSection] = useState<string | null>(null);
+  const [showSpecs, setShowSpecs] = useState(false);
 
   const filteredTags = TAGS.filter(tag =>
     search === "" ||
@@ -42,11 +43,13 @@ export default function HeroPage() {
   const selectTag = (tag: Tag) => {
     setActiveTag(tag);
     setIndex(0);
+    setShowSpecs(false);
     setIsMobileMenuOpen(false);
   };
 
   const next = () => {
     if (!activeTag) return;
+    setShowSpecs(false);
     if (index < activeTag.items.length - 1) {
       setIndex(i => i + 1);
       return;
@@ -60,6 +63,7 @@ export default function HeroPage() {
 
   const prev = () => {
     if (!activeTag) return;
+    setShowSpecs(false);
     if (index > 0) {
       setIndex(i => i - 1);
       return;
@@ -380,14 +384,17 @@ export default function HeroPage() {
               </header>
               <div className="overlay-body">
                 <p className="overlay-product-name">{activeTag.items[index].name}</p>
-                <p className="overlay-product-desc">{activeTag.items[index].description}</p>
-                <ul className="overlay-product-specs">
+                <p className="overlay-product-desc">
+                  {activeTag.items[index].description}
+                  <span className="mob-read-more" onClick={() => setShowSpecs(true)}> ... read more</span>
+                </p>
+                <ul className={`overlay-product-specs ${showSpecs ? "" : "mob-specs-hidden"}`}>
                   {activeTag.items[index].specs.map((spec, i) => (
                     <li key={i}>{spec}</li>
                   ))}
                 </ul>
               </div>
-              <footer className="overlay-footer">
+              <footer className="overlay-footer overlay-footer-desktop">
                 <button onClick={prev} disabled={isFirstCategory && index === 0} className="overlay-nav">Prev</button>
                 {isLastCategory && index >= activeTag.items.length - 1 ? (
                   <button onClick={() => setActiveTag(null)} className="overlay-nav primary">Close</button>
@@ -399,14 +406,35 @@ export default function HeroPage() {
           )}
         </div>
 
-        {/* Middle: product image */}
+        {/* Middle: product image with carousel arrows */}
         <div className="stage" style={{ minHeight: activeTag ? "520px" : "0" }}>
           {activeTag ? (
-            <img
-              src={activeTag.items[index].image}
-              alt={activeTag.items[index].name}
-              className="stage-image"
-            />
+            <>
+              <img
+                src={activeTag.items[index].image}
+                alt={activeTag.items[index].name}
+                className="stage-image"
+              />
+              <button className="mob-carousel-arrow mob-carousel-left" onClick={prev} disabled={isFirstCategory && index === 0} aria-label="Previous">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polyline points="15,18 9,12 15,6" />
+                </svg>
+              </button>
+              {isLastCategory && index >= activeTag.items.length - 1 ? (
+                <button className="mob-carousel-arrow mob-carousel-right" onClick={() => setActiveTag(null)} aria-label="Close">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </button>
+              ) : (
+                <button className="mob-carousel-arrow mob-carousel-right" onClick={next} disabled={false} aria-label="Next">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <polyline points="9,18 15,12 9,6" />
+                  </svg>
+                </button>
+              )}
+            </>
           ) : null}
         </div>
 
