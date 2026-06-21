@@ -984,7 +984,7 @@ button {
   min-height: 340px;
 }
 
-.category-panel-empty {
+.stage-empty {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -993,32 +993,32 @@ button {
   text-align: center;
 }
 
-.category-panel-empty .hero-badge {
+.stage-empty .hero-badge {
   align-self: center;
 }
 
-.category-panel-empty .category-ctas {
+.stage-empty .category-ctas {
   justify-content: center;
 }
 
-.category-panel-empty .category-heading {
+.stage-empty .category-heading {
   text-align: center;
 }
 
-.category-panel-empty .category-subtitle {
+.stage-empty .category-subtitle {
   max-width: 420px;
   text-align: center;
 }
 
-.category-panel-empty .category-features {
+.stage-empty .category-features {
   align-items: center;
 }
 
-.category-panel-empty .category-features li {
+.stage-empty .category-features li {
   padding-left: 0;
 }
 
-.category-panel-empty .category-features li::before {
+.stage-empty .category-features li::before {
   display: none;
 }
 
