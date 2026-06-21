@@ -928,6 +928,10 @@ button {
 
 .category-panel-empty {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
 
 .category-panel-empty::after {
   content: "";
@@ -940,10 +944,6 @@ button {
   opacity: 0.25;
   z-index: -1;
   pointer-events: none;
-}
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
 }
 
 .hero-badge {
