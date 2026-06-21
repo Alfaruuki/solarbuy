@@ -7,6 +7,7 @@ import CartDrawer from "./components/CartDrawer";
 import LoginModal from "./components/LoginModal";
 import RegisterModal from "./components/RegisterModal";
 import ContactModal from "./components/ContactModal";
+import PolicyModal from "./components/PolicyModal";
 import { type CartEntry } from "./components/CartDrawer";
 import { type Tag, TAGS } from "./components/FloatingTags";
 
@@ -24,7 +25,9 @@ export default function HeroPage() {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
+  const [isCookiesOpen, setIsCookiesOpen] = useState(false);
+  const [isDataDeletionOpen, setIsDataDeletionOpen] = useState(false);
   const [openSection, setOpenSection] = useState<string | null>(null);
   const [showSpecs, setShowSpecs] = useState(false);
 
@@ -151,15 +154,12 @@ export default function HeroPage() {
         <div className="nav-right">
           {/* Desktop icons */}
           <div className="nav-right-desktop">
-            <div style={{ position: "relative" }}>
-              <button className="icon-link" onClick={() => setIsContactOpen(true)} aria-label="Contact">
-                <svg className="nav-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                  <polyline points="22,6 12,13 2,6" />
-                </svg>
-              </button>
-              <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
-            </div>
+            <button className="icon-link" onClick={() => setIsContactOpen(true)} aria-label="Contact">
+              <svg className="nav-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </button>
             <div onClick={() => setIsCartOpen(true)} style={{ cursor: "pointer" }}>
               <CartButton count={cartCount} />
             </div>
@@ -327,16 +327,6 @@ export default function HeroPage() {
             </button>
           </div>
 
-          {/* Dark mode toggle */}
-          <div className="mob-drawer-footer">
-            <button className="mob-action-btn" onClick={() => setIsDarkMode(o => !o)}>
-              <span className="mob-action-icon">🌙</span>
-              <span>Dark mode</span>
-              <span className={`mob-toggle ${isDarkMode ? "active" : ""}`}>
-                <span className="mob-toggle-knob" />
-              </span>
-            </button>
-          </div>
         </div>
       </div>
 
@@ -372,7 +362,7 @@ export default function HeroPage() {
               </ul>
               <div className="category-ctas">
                 <button className="pill-button" type="button" onClick={() => selectTag(TAGS[0])}>Shop systems</button>
-                <a className="tab" href="#learn">Talk to an advisor</a>
+                <button className="tab" type="button" onClick={() => setIsContactOpen(true)}>Talk to an advisor</button>
               </div>
             </div>
           )}
@@ -506,8 +496,18 @@ export default function HeroPage() {
             </svg>
           </a>
         </div>
+        <div />
+        <div className="footer-links">
+          <button className="footer-link" onClick={() => setIsPrivacyOpen(true)}>Privacy</button>
+          <button className="footer-link" onClick={() => setIsCookiesOpen(true)}>Cookies</button>
+          <button className="footer-link" onClick={() => setIsDataDeletionOpen(true)}>Data Deletion</button>
+        </div>
       </footer>
 
+      <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
+      <PolicyModal isOpen={isPrivacyOpen} onClose={() => setIsPrivacyOpen(false)} type="privacy" />
+      <PolicyModal isOpen={isCookiesOpen} onClose={() => setIsCookiesOpen(false)} type="cookies" />
+      <PolicyModal isOpen={isDataDeletionOpen} onClose={() => setIsDataDeletionOpen(false)} type="data-deletion" />
       <CartDrawer isOpen={isCartOpen} items={cart} onClose={() => setIsCartOpen(false)} onRemoveItem={(i) => setCart(prev => prev.filter((_, idx) => idx !== i))} />
       <LoginModal isOpen={isLoginOpen} onClose={() => setIsLoginOpen(false)} onSwitchToRegister={() => { setIsLoginOpen(false); setIsRegisterOpen(true); }} />
       <RegisterModal isOpen={isRegisterOpen} onClose={() => setIsRegisterOpen(false)} onSwitchToLogin={() => { setIsRegisterOpen(false); setIsLoginOpen(true); }} />
